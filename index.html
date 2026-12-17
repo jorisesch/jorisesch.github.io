@@ -338,6 +338,7 @@ html:has(.styleNav){scroll-padding:0}
 #beatHead{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
 #beatLabel{font-size:12px}
 @media(max-width:440px){#listen{font-size:14px}#pitches{font-size:12px}.earRow{gap:2px 6px}}
+.grvSource{display:inline-block;color:var(--accent);font-size:15px;font-weight:600;margin-top:12px;padding:4px 0}
 .dropFeature{margin-top:28px;padding-top:25px;border-top:1px solid var(--rule)}
 .dropFeature h3{font:400 clamp(29px,2.6vw,40px)/1.1 News,Georgia,serif;letter-spacing:-.035em;margin:0 0 10px}
 .dropFeature h3 em{color:var(--accent)}
@@ -404,10 +405,11 @@ html:has(.styleNav){scroll-padding:0}
 <a href="https://github.com/cascala/galileo">Galileo source ↗</a>
 <a href="https://github.com/cascala/igalileo">iGalileo ↗</a></div>
 <section id="grv"><div class="soundprint" aria-hidden="true"><canvas id="waveArt"></canvas></div><div class="wrap split">
-<article><small class="kicker"><span>02 &nbsp; / &nbsp; </span>Side project &nbsp; · &nbsp; SuperCollider</small>
+<article><small class="kicker"><span>02 &nbsp; / &nbsp; </span>Open source &nbsp; · &nbsp; SuperCollider</small>
 <h2>GRV-8</h2>
 <p class="lead">A groovebox built for the fun of making electronic music.</p>
 <p>Eight knobs and sixteen step keys take their cue from hardware drum machines. Tap out a rhythm on the grid, then open the same pattern as live code to change a note or rearrange a bar.</p>
+<a class="grvSource" href="https://github.com/jorisesch/grv8">GRV-8 on GitHub ↗</a>
 <div class="dropFeature">
 <h3>The drop in <em>First Light</em></h3>
 <p>The kick keeps a steady pulse through the build. When the bass comes in, it slips between the kicks, jumping up an octave and back on every beat.</p>
@@ -1009,6 +1011,7 @@ show(0)
 
 </script>
 </body></html>
+
 <!--
 Galileo and iGalileo, Copyright 2015-2020 Galileo development team
 https://cascala.github.io/igalileo/playground/
