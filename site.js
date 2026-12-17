@@ -3,6 +3,16 @@
 // These comparisons use results from Galileo. Each link replays the selected input in
 // the full Playground, so this page never needs to download a maths engine.
 const byId = id => document.getElementById(id);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const pauseIcon = 'M4 3H8V17H4Z M12 3H16V17H12Z';
+const playIcon = 'M5 2L18 10 5 18Z';
+
+function motionButton(button, active, label) {
+  button.title = label;
+  button.setAttribute('aria-label', label);
+  button.querySelector('path').setAttribute('d', active ? pauseIcon : playIcon);
+}
+
 const examples = [
   {
     topic: 'AI verification',
@@ -97,10 +107,21 @@ function playground(code) {
 }
 
 function setupExamples() {
+  const section = byId('examples');
   const select = byId('example');
   const choices = byId('choices');
+  const rotate = byId('rotate');
   const selections = examples.map(() => 0);
-  examples.forEach(({topic}, i) => select.add(new Option(topic, i)));
+  const dots = examples.map(({topic}, i) => {
+    select.add(new Option(topic, i));
+    const dot = document.createElement('button');
+    dot.title = topic;
+    dot.setAttribute('aria-label', topic + ', example ' + (i + 1) + ' of ' + examples.length);
+    dot.setAttribute('aria-controls', 'headline');
+    dot.onclick = () => navigate(i);
+    byId('dots').append(dot);
+    return dot;
+  });
 
   function choose(i) {
     selections[select.selectedIndex] = i;
@@ -113,12 +134,14 @@ function setupExamples() {
     byId('hint').textContent = hint;
     byId('open').href = playground(code);
   }
-  const count = n => String(n).padStart(2, '0');
   function show(n) {
     const i = (n + examples.length) % examples.length;
     const item = examples[i];
     select.selectedIndex = i;
-    byId('count').textContent = 'Example ' + count(i+1) + ' / ' + count(examples.length);
+    dots.forEach((dot, j) => {
+      if (i === j) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
     byId('headline').textContent = item.title;
     byId('story').textContent = item.story;
     choices.setAttribute('aria-label', item.prompt);
@@ -131,96 +154,156 @@ function setupExamples() {
     }));
     choose(selections[i]);
   }
-  byId('next').onclick = () => show(select.selectedIndex + 1);
-  byId('prev').onclick = () => show(select.selectedIndex - 1);
-  select.onchange = () => show(select.selectedIndex);
+  // Give visitors a full reading interval when they reach the examples.
+  let automatic = !reducedMotion.matches;
+  let visible = false;
+  let hovering = false;
+  let timer;
+  function schedule() {
+    clearTimeout(timer);
+    if (!automatic || !visible || hovering || document.hidden) return;
+    timer = setTimeout(() => {
+      show(select.selectedIndex + 1);
+      schedule();
+    }, 10000);
+  }
+  function setRotation(on) {
+    automatic = on;
+    motionButton(rotate, on, on ? 'Pause automatic rotation' : 'Start automatic rotation');
+    section.querySelectorAll('[aria-live]').forEach(el => el.setAttribute('aria-live', on ? 'off' : 'polite'));
+    schedule();
+  }
+  function navigate(i) {
+    setRotation(false);
+    show(i);
+  }
+  byId('next').onclick = () => navigate(select.selectedIndex + 1);
+  byId('prev').onclick = () => navigate(select.selectedIndex - 1);
+  select.onchange = () => navigate(select.selectedIndex);
+  rotate.onclick = () => setRotation(!automatic);
+  for (const name of ['focusin', 'pointerdown']) {
+    section.addEventListener(name, e => {
+      if (!rotate.contains(e.target)) setRotation(false);
+    });
+  }
+  const cell = section.querySelector('.cell');
+  cell.addEventListener('pointerenter', e => {
+    if (e.pointerType === 'mouse') { hovering = true; schedule(); }
+  });
+  cell.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= 0.35;
+    schedule();
+  }, {threshold: 0.35}).observe(section);
+  document.addEventListener('visibilitychange', schedule);
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) setRotation(false);
+  });
+  setRotation(automatic);
   show(0);
-  select.hidden = choices.hidden = document.querySelector('.arrows').hidden = false;
+  select.hidden = choices.hidden = section.querySelector('.controls').hidden = false;
 }
 
 function setupPlayer() {
   const song = byId('song');
-  const seek = byId('seek');
-  const cues = [...document.querySelectorAll('#cues button')];
-  const peaks = [19.2, 16.1, 8.5, 4.5, 14.8, 19.2, 11.5, 5.9, 3.5, 19.9, 15.3, 7.9, 4.5, 16.6, 18.4, 10.7, 5.6, 3.6, 20.6, 14.4, 7.3, 4.0, 17.6, 17.7, 10.0, 5.2, 10.1, 20.3, 13.4, 6.9, 4.0, 18.4, 16.9, 9.3, 5.0, 12.3, 20.0, 12.6, 6.6, 3.8, 19.2, 16.1, 8.7, 4.9, 14.1, 19.4, 11.9, 7.3, 4.5, 20.0, 15.3, 9.0, 7.4, 18.5, 21.5, 13.9, 9.5, 11.3, 20.8, 15.0, 9.8, 10.5, 20.7, 20.8, 12.8, 10.1, 13.2, 20.6, 14.5, 10.0, 10.2, 21.5, 20.2, 11.3, 10.1, 14.7, 20.2, 13.7, 9.1, 10.8, 22.7, 18.7, 12.1, 10.0, 16.2, 19.4, 13.6, 9.1, 10.6, 23.2, 18.3, 10.6, 10.0, 17.1, 18.9, 12.6, 8.7, 11.5, 24.0, 17.1, 10.5, 10.5, 18.1, 17.9, 12.7, 8.8, 12.5, 23.8, 16.2, 10.1, 10.6, 18.7, 17.7, 10.6, 9.7, 15.9, 23.1, 15.4, 10.3, 11.0, 19.3, 16.9, 11.7, 9.4, 10.6, 4.8, 3.9, 3.6, 3.8, 3.6, 3.4, 3.3, 3.3, 3.3, 3.5, 3.5, 3.6, 3.5, 3.4, 3.4, 4.6, 3.5, 4.1, 3.9, 3.1, 3.0, 2.8, 2.6, 2.4, 2.2];
-  const canvas = byId('waveform');
-  canvas.width = 1200;
-  canvas.height = 100;
-  const g = canvas.getContext('2d');
-  g.scale(2, 2);
-  const drop = Number(byId('dropCue').dataset.time);
-  const build = Number(byId('buildCue').dataset.time);
-  const end = Number(byId('breakCue').dataset.time);
-  const pauseIcon = 'M4 3H8V17H4Z M12 3H16V17H12Z';
-  const playIcon = 'M5 2L18 10 5 18Z';
-  const clock = t => '0:' + String(Math.floor(t)).padStart(2,'0');
-  const playing = () => !song.paused && !song.ended;
-
+  const button = byId('play');
+  const error = byId('audioError');
+  const g = byId('waveform').getContext('2d');
+  // Amplitude peaks from the recording. The waveform doubles as a progress indicator.
+  const peaks = [25, 11, 19, 15, 5, 20, 6, 24, 7, 27, 9, 23, 13, 13, 17, 5, 22, 6, 26, 9, 25, 11, 18, 15, 6, 20, 10, 28, 12, 27, 13, 27, 17, 17, 19, 13, 26, 13, 26, 12, 30, 16, 21, 18, 14, 24, 13, 25, 11, 31, 14, 24, 17, 16, 21, 14, 23, 13, 30, 13, 25, 15, 14, 5, 5, 4, 4, 5, 5, 4, 6, 5, 4, 4, 3];
   function render() {
-    const now = song.currentTime;
-    const duration = song.duration || Number(seek.max);
-    const fraction = now / duration;
-    const atDrop = playing() && now >= drop && now < end;
-    const atBuild = playing() && now >= build && now < drop;
-    byId('dropText').textContent = atDrop ? 'Pause' : 'Play the drop';
-    byId('buildPlay').textContent = atBuild ? 'Pause build' : 'Start with the build';
-    byId('dropPlay').setAttribute('aria-pressed', String(atDrop));
-    byId('buildPlay').setAttribute('aria-pressed', String(atBuild));
-    byId('dropIcon').setAttribute('d', atDrop ? pauseIcon : playIcon);
-    byId('playIcon').setAttribute('d', playing() ? pauseIcon : playIcon);
-    byId('play').setAttribute('aria-label', playing() ? 'Pause First Light' : 'Play First Light');
-    byId('elapsed').textContent = clock(now) + ' / ' + clock(duration);
-    seek.value = now;
-    seek.setAttribute('aria-valuetext', clock(now) + ' of ' + clock(duration));
-    const current = cues.filter(c => Number(c.dataset.time) <= now).pop();
-    cues.forEach(c => c.setAttribute('aria-pressed', String(c === current && !song.ended && (now>0 || playing()))));
-    g.clearRect(0, 0, 600, 50);
-    peaks.forEach((v,i) => {
-      const t = i / peaks.length;
-      const featured = t*duration >= drop && t*duration < end;
-      g.fillStyle = t < fraction ? '#ba381e' : (featured ? '#dd7853' : '#818d93');
-      g.fillRect(i*4,25-v,2.4,v*2);
+    const playing = !song.paused && !song.ended;
+    const duration = song.duration || 16.058;
+    const time = song.ended ? 0 : song.currentTime;
+    button.querySelector('span').textContent = playing ? 'Pause' : time ? 'Resume' : 'Play sample';
+    button.querySelector('path').setAttribute('d', playing ? pauseIcon : playIcon);
+    byId('elapsed').textContent = '0:' + String(Math.max(0, Math.round(duration - time))).padStart(2, '0');
+    g.clearRect(0, 0, 600, 68);
+    peaks.forEach((peak, i) => {
+      g.fillStyle = i / peaks.length < time / duration ? '#ba381e' : '#899394';
+      g.fillRect(i * 8, 34 - peak, 5, peak * 2);
     });
-    if (fraction>0 && fraction<1) {
-      g.fillStyle = '#1b292e';
-      g.fillRect(fraction*598,0,2,50);
-    }
   }
-  function play(t) {
-    byId('audioError').hidden = true;
-    if (t !== undefined) song.currentTime = t;
+  button.onclick = () => {
+    if (!song.paused) return song.pause();
+    error.hidden = true;
     song.play().catch(err => {
       if (err.name === 'AbortError') return;
-      byId('audioError').textContent = 'Audio unavailable. Try playing the track again.';
-      byId('audioError').hidden = false;
+      error.textContent = 'Sample unavailable. Please try again.';
+      error.hidden = false;
     });
-  }
-  for (const cue of cues) cue.onclick = () => play(Number(cue.dataset.time));
-  byId('play').onclick = () => playing() ? song.pause() : play();
-  byId('dropPlay').onclick = () => playing() && song.currentTime >= drop && song.currentTime < end ? song.pause() : play(drop);
-  byId('buildPlay').onclick = () => playing() && song.currentTime >= build && song.currentTime < drop ? song.pause() : play(build);
-  song.onloadedmetadata = () => {seek.max = song.duration; render();};
-  for (const name of ['timeupdate','seeked','play','pause','ended']) song.addEventListener(name, render);
-  seek.oninput = () => {
-    const t = Number(seek.value);
-    if (!song.readyState && song.networkState === 0) song.load();
-    song.currentTime = t;
-    render();
   };
+  for (const event of ['timeupdate', 'play', 'pause', 'ended']) song.addEventListener(event, render);
   render();
-  song.controls = false;
-  document.querySelector('.deck').hidden = document.querySelector('.listen').hidden = false;
+  button.parentElement.hidden = false;
 }
 
-const dialog = document.querySelector('dialog');
-if (dialog.showModal) {
-  byId('zoom').onclick = event => {
+function setupPreview() {
+  const song = byId('song');
+  const preview = byId('preview');
+  const motion = byId('motion');
+  const zoom = byId('zoom');
+  const player = byId('player');
+  const instrument = player.parentElement;
+  const dialog = instrument.querySelector('dialog');
+  let animate = !reducedMotion.matches && !navigator.connection?.saveData;
+
+  // The one-bar GIF is silent. The sample uses a single clock for picture and sound.
+  function updatePreview() {
+    const synced = song.videoWidth > 0 && !song.ended && (song.currentTime > 0 || !song.paused);
+    const showVideo = synced && animate;
+    preview.hidden = showVideo;
+    if (!showVideo) {
+      const src = animate ? zoom.getAttribute('href') : preview.dataset.still;
+      if (preview.getAttribute('src') !== src) preview.src = src;
+    }
+    motion.hidden = showVideo;
+    motionButton(motion, animate, animate ? 'Pause animation' : 'Show animation');
+  }
+  preview.onerror = () => {
+    if (animate) {
+      animate = false;
+      updatePreview();
+    }
+  };
+  const nearby = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    nearby.disconnect();
+    updatePreview();
+  }, {rootMargin: '240px 0px'});
+  nearby.observe(instrument);
+  motion.onclick = () => { animate = !animate; updatePreview(); };
+  reducedMotion.addEventListener('change', () => {
+    animate = !reducedMotion.matches;
+    if (preview.hasAttribute('src')) updatePreview();
+  });
+  for (const event of ['loadeddata', 'playing', 'seeked', 'pause', 'ended', 'error']) {
+    song.addEventListener(event, updatePreview);
+  }
+
+  if (!dialog.showModal) return;
+  // Keep the same media element and play position in the expanded view.
+  function movePlayer(parent, before = null) {
+    if (parent.moveBefore) parent.moveBefore(player, before);
+    else parent.insertBefore(player, before);
+  }
+  zoom.onclick = event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
-    byId('large').replaceChildren(byId('zoom').querySelector('img').cloneNode());
+    if (dialog.open) return dialog.close();
+    instrument.style.height = instrument.offsetHeight + 'px';
+    movePlayer(dialog);
+    zoom.setAttribute('aria-label', 'Shrink GRV-8 player');
     dialog.showModal();
   };
   byId('closeImg').onclick = () => dialog.close();
+  dialog.onclose = () => {
+    movePlayer(instrument, dialog);
+    instrument.style.height = '';
+    zoom.setAttribute('aria-label', 'Enlarge GRV-8 player');
+    zoom.focus({preventScroll:true});
+  };
 }
 setupExamples();
 setupPlayer();
+setupPreview();

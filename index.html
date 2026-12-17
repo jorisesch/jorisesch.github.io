@@ -22,8 +22,8 @@
   <meta name="twitter:description" content="Explore Galileo and GRV-8, two open-source projects in mathematics and music.">
   <meta name="twitter:image" content="https://esch.nyc/assets/selected-work.jpg">
   <meta name="twitter:image:alt" content="Joris Esch — Galileo and GRV-8">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="site.css?v=2">
+  <script defer src="site.js?v=2"></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">Skip to content</a>
@@ -57,12 +57,13 @@
   <section id="examples" aria-roledescription="carousel" aria-label="Interactive Galileo examples">
     <div class="wrap split">
       <div class="context">
-        <div class="controls">
-          <span class="eyebrow" id="count">Galileo example</span>
-          <div class="arrows" hidden>
-            <button id="prev" aria-label="Previous example" aria-controls="headline">←</button>
-            <button id="next" aria-label="Next example" aria-controls="headline">→</button>
-          </div>
+        <div class="controls" role="group" aria-label="Example navigation" hidden>
+          <button id="rotate" aria-label="Pause automatic rotation" aria-controls="headline">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4 3H8V17H4Z M12 3H16V17H12Z"/></svg>
+          </button>
+          <button id="prev" aria-label="Previous example" aria-controls="headline">←</button>
+          <div id="dots" role="group" aria-label="Jump to an example"></div>
+          <button id="next" aria-label="Next example" aria-controls="headline">→</button>
         </div>
         <div aria-live="polite" aria-atomic="true">
           <h3 id="headline">Can Galileo catch an AI’s mistake?</h3>
@@ -118,38 +119,41 @@
         <p class="eyebrow">02 &nbsp;/&nbsp; Open source &nbsp; · &nbsp; SuperCollider</p>
         <h2 id="grv-title">GRV-8</h2>
         <p class="lead">A programmable groovebox for electronic music.</p>
-        <div class="actions listen" hidden>
-          <button id="dropPlay" class="btn" aria-controls="song" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path id="dropIcon" d="M5 2L18 10 5 18Z"/></svg><span id="dropText">Play the drop</span></button>
-          <button id="buildPlay" aria-controls="song" aria-pressed="false">Start with the build</button>
-        </div>
-        <p class="caption">In <em>First Light</em>, the kick holds steady through the build. At the drop, the bass slips between the kicks, jumping up an octave and back on every beat.</p>
-      </div>
-      <div class="instrument">
-        <a id="zoom" href="assets/grv-8.png" aria-label="Enlarge GRV-8 screenshot">
-          <img width="1440" height="762" loading="lazy" src="assets/grv-8.png" alt="First Light in GRV-8, showing the drop on the sixteen-step grid"><span aria-hidden="true">⤢</span>
-        </a>
-        <dialog aria-label="GRV-8 screenshot"><button id="closeImg">Close ×</button><div id="large"></div></dialog>
-        <audio id="song" controls preload="none" src="assets/first-light.mp3"></audio>
-        <div class="deck" hidden>
-          <div class="track">
-            <button id="play" aria-label="Play First Light"><svg width="21" height="21" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path id="playIcon" d="M5 2L18 10 5 18Z"/></svg></button>
-            <div><strong>First Light</strong><span class="eyebrow">GRV-8 &nbsp;·&nbsp; 126 BPM</span></div>
-            <span id="elapsed">0:00 / 0:16</span>
-          </div>
-          <div class="wave"><canvas id="waveform" aria-hidden="true"></canvas><input type="range" min="0" step="0.01" max="16.058" value="0" id="seek" aria-label="Seek in First Light"></div>
-          <div id="cues" aria-label="First Light sections" role="group">
-            <button data-time="0">Intro</button><button id="buildCue" data-time="3.81">Build</button><button id="dropCue" data-time="5.71">Drop</button><button id="breakCue" data-time="13.33">Break</button>
-          </div>
-        </div>
-        <p id="audioError" role="status" hidden></p>
-      </div>
-      <div class="about">
-        <p>Eight knobs and sixteen step keys take their cue from hardware drum machines. Tap out a rhythm on the grid, then open the same pattern as live code to change a note or rearrange a bar.</p>
-        <p>GRV-8 runs in your browser and works offline after the first visit.</p>
+        <p>Tap out a rhythm on the sixteen-step grid, shape the sound with eight knobs or edit the same pattern as live code. GRV-8 runs in your browser and works offline after the first visit.</p>
         <div class="actions">
-          <a class="btn" href="https://esch.nyc/grv8/">Play GRV-8 in your browser ↗</a>
+          <a class="btn" href="https://esch.nyc/grv8/">Try GRV-8 ↗</a>
           <a href="https://github.com/jorisesch/grv8">GRV-8 on GitHub ↗</a>
         </div>
+      </div>
+      <div class="instrument">
+        <div id="player">
+          <div class="monitor">
+            <video id="song" playsinline preload="none" aria-label="First Light played on GRV-8">
+              <source src="assets/first-light.mp4" type="video/mp4">
+              <source src="assets/first-light.mp3" type="audio/mpeg">
+            </video>
+            <a id="zoom" href="assets/first-light.gif" aria-label="Enlarge GRV-8 player">
+              <img id="preview" width="1440" height="762" data-still="assets/grv-8.png" alt="First Light on the GRV-8 step sequencer" hidden>
+              <noscript><img width="1440" height="762" loading="lazy" src="assets/grv-8.png" alt="First Light on GRV-8"></noscript>
+              <span aria-hidden="true">⤢</span>
+            </a>
+            <button id="motion" aria-label="Pause animation" hidden>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4 3H8V17H4Z M12 3H16V17H12Z"/></svg>
+            </button>
+          </div>
+          <noscript><audio controls preload="none" src="assets/first-light.mp3"></audio></noscript>
+          <div class="sample" hidden>
+            <button class="btn" id="play" aria-controls="song" aria-describedby="trackTitle">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 2L18 10 5 18Z"/></svg>
+              <span>Play sample</span>
+            </button>
+            <strong id="trackTitle">First Light</strong>
+            <canvas id="waveform" width="600" height="68" aria-hidden="true"></canvas>
+            <span id="elapsed">0:16</span>
+          </div>
+          <p id="audioError" role="status" hidden></p>
+        </div>
+        <dialog aria-label="GRV-8 player"><button id="closeImg" autofocus>Close ×</button></dialog>
       </div>
     </div>
   </section>
