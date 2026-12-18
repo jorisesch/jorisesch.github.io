@@ -30,7 +30,7 @@ const examples = [
   {
     topic: 'Spacetime',
     title: 'Is a black hole’s horizon a singularity?',
-    story: 'Some terms in the Schwarzschild metric blow up at the event horizon. Galileo computes the Kretschmann scalar, a measure of spacetime curvature that stays the same in every coordinate system.',
+    story: 'The Schwarzschild metric looks singular at the horizon. Test it with the Kretschmann scalar, a coordinate-independent measure of curvature.',
     prompt: 'Compare the curvature at the horizon with other spacetime calculations',
     cases: [
       ['Black hole', 'kretschmann(metric.schwarzschild)', '12*r_s^2/r^6',
@@ -43,8 +43,8 @@ const examples = [
   },
   {
     topic: 'Unknown functions',
-    title: 'Can you differentiate a function you haven’t defined yet?',
-    story: 'Imagine a square whose side changes over time. Call its length a(t). Even without a formula for the side, Galileo can tell you how fast the area changes.',
+    title: 'How fast is the area changing?',
+    story: 'A square has side length a(t). Galileo can apply the chain rule to its area even before you’ve defined the function a(t).',
     prompt: 'Choose a power of the changing side length',
     cases: [
       ['Square', 'deriv(a(t)^2, t)', '2*a(t)*d(a, t)',
@@ -71,8 +71,8 @@ const examples = [
   },
   {
     topic: 'Matrices',
-    title: 'Can a shape change without changing its area?',
-    story: 'A matrix can rotate, stretch or shear a shape. Its determinant tells you the signed area scale. In Galileo, spaces separate entries and a semicolon starts a new row.',
+    title: 'What happens to the area?',
+    story: 'The determinant of a matrix tells you how it scales signed area. In Galileo, spaces separate entries and a semicolon starts a new row.',
     prompt: 'Choose a transformation',
     cases: [
       ['Rotate', 'det([cos(t) -sin(t); sin(t) cos(t)])', '1',
@@ -85,7 +85,7 @@ const examples = [
   },
   {
     topic: 'Limits',
-    title: 'Can zero divided by zero tell you anything?',
+    title: 'What happens near zero?',
     story: 'Each of these fractions is undefined at zero. Approach zero instead and a different number emerges from each expression. Galileo finds the exact limit.',
     prompt: 'Choose the power of x in the denominator',
     cases: [
@@ -270,7 +270,7 @@ function setupPreview() {
     if (!entry.isIntersecting) return;
     nearby.disconnect();
     updatePreview();
-  }, {rootMargin: '240px 0px'});
+  });
   nearby.observe(instrument);
   motion.onclick = () => { animate = !animate; updatePreview(); };
   reducedMotion.addEventListener('change', () => {

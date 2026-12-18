@@ -22,8 +22,8 @@
   <meta name="twitter:description" content="Explore Galileo and GRV-8, two open-source projects in mathematics and music.">
   <meta name="twitter:image" content="https://esch.nyc/assets/selected-work.jpg">
   <meta name="twitter:image:alt" content="Joris Esch — Galileo and GRV-8">
-  <link rel="stylesheet" href="site.css?v=2">
-  <script defer src="site.js?v=2"></script>
+  <link rel="stylesheet" href="site.css?v=3">
+  <script defer src="site.js?v=3"></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">Skip to content</a>
@@ -41,89 +41,81 @@
     <span class="eyebrow">Selected work</span>
     <p>Two of my open-source projects explore what a few symbols can express, from the curvature of spacetime to the rhythm of a bass line.</p>
   </div>
-  <section id="galileo" aria-labelledby="galileo-title" class="wrap split intro">
-    <div>
-      <p class="eyebrow">01 &nbsp;/&nbsp; Open-source computer algebra</p>
-      <h2 id="galileo-title">Galileo</h2>
-      <p class="lead"><em>The power of symbolic mathematics in a remarkably compact language.</em></p>
-      <p>Galileo can simplify a formula before any numbers are known. The same syntax works at the command line, in a browser plugin, in Jupyter and with AI assistants via MCP.</p>
-      <div class="actions">
-        <a class="btn" href="https://cascala.github.io/igalileo/">Explore Galileo ↗</a>
-        <a href="#examples">Try an example ↓</a>
-      </div>
-    </div>
-    <img class="orbit" alt="A family of ellipses surrounding an orange disc" src="assets/orbit.svg" width="640" height="510">
-  </section>
-  <section id="examples" aria-roledescription="carousel" aria-label="Interactive Galileo examples">
-    <div class="wrap split">
-      <div class="context">
-        <div class="controls" role="group" aria-label="Example navigation" hidden>
-          <button id="rotate" aria-label="Pause automatic rotation" aria-controls="headline">
-            <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4 3H8V17H4Z M12 3H16V17H12Z"/></svg>
-          </button>
-          <button id="prev" aria-label="Previous example" aria-controls="headline">←</button>
-          <div id="dots" role="group" aria-label="Jump to an example"></div>
-          <button id="next" aria-label="Next example" aria-controls="headline">→</button>
+  <section class="wrap" id="galileo" aria-labelledby="galileo-title">
+    <div class="split">
+      <div class="overview">
+        <div class="identity">
+          <div>
+            <p class="eyebrow">01 &nbsp;/&nbsp; Computer algebra</p>
+            <h2 id="galileo-title">Galileo</h2>
+          </div>
+          <img class="orbit" alt="A family of ellipses surrounding an orange disc" src="assets/orbit.svg" width="640" height="510">
         </div>
-        <div aria-live="polite" aria-atomic="true">
-          <h3 id="headline">Can Galileo catch an AI’s mistake?</h3>
-          <p id="story">An AI assistant proposes x sin(x) as an antiderivative of x cos(x). Through MCP, it can ask Galileo to differentiate its answer and subtract the original expression. A correct answer leaves zero.</p>
+        <p class="lead"><em>The power of symbolic mathematics in a remarkably compact language.</em></p>
+        <p>Galileo can simplify a formula before any numbers are known. The same syntax works at the command line, in a browser plugin, in Jupyter and with AI assistants via MCP.</p>
+        <div class="actions">
+          <a class="btn" href="https://cascala.github.io/igalileo/">Explore Galileo ↗</a>
+          <a href="https://cascala.github.io/igalileo/playground/#lesson/galileo-tour"><span>Guided </span>tour ↗</a>
+          <a href="https://github.com/cascala/galileo">Source ↗</a>
+          <a href="https://github.com/cascala/igalileo">iGalileo ↗</a>
         </div>
       </div>
-      <div class="cell">
-        <div class="celltop">
-          <span>Galileo</span>
+      <section id="examples" aria-roledescription="carousel" aria-label="Interactive Galileo examples">
+        <div class="example-head">
           <select hidden id="example" aria-label="Choose a Galileo example"></select>
+          <div class="controls" role="group" aria-label="Example navigation" hidden>
+            <button id="rotate" aria-label="Pause automatic rotation" aria-controls="headline">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4 3H8V17H4Z M12 3H16V17H12Z"/></svg>
+            </button>
+            <button id="prev" aria-label="Previous example" aria-controls="headline">←</button>
+            <div id="dots" role="group" aria-label="Jump to an example"></div>
+            <button id="next" aria-label="Next example" aria-controls="headline">→</button>
+          </div>
         </div>
-        <div class="choices" id="choices" role="group" aria-label="Compare expressions" hidden></div>
-        <div aria-live="polite" aria-atomic="true">
-          <pre><code id="input">simplify(deriv(x*sin(x), x) - x*cos(x))</code></pre>
-          <div class="result"><span class="eyebrow">Result</span><code id="result">sin(x)</code></div>
-          <p id="hint">The extra sin(x) reveals a missing term. Which correction makes the error disappear?</p>
+        <div class="context" aria-live="polite" aria-atomic="true">
+          <h3 id="headline">Can Galileo catch an AI’s mistake?</h3>
+          <p id="story">An AI proposes x sin(x) as an antiderivative of x cos(x). Via MCP, it can ask Galileo to differentiate its answer and subtract x cos(x). A correct answer leaves zero.</p>
         </div>
-        <div class="cellbottom">
-          <span>Precomputed with Galileo</span>
-          <a id="open" href="https://cascala.github.io/igalileo/playground/">Edit in Playground ↗</a>
+        <div class="cell">
+          <div class="choices" id="choices" role="group" aria-label="Compare expressions" hidden></div>
+          <div aria-live="polite" aria-atomic="true">
+            <pre><code id="input">simplify(deriv(x*sin(x), x) - x*cos(x))</code></pre>
+            <div class="result"><span class="eyebrow">Result</span><code id="result">sin(x)</code></div>
+            <p id="hint">The extra sin(x) reveals a missing term. Which correction makes the error disappear?</p>
+          </div>
+          <div class="cellbottom">
+            <span>Precomputed with Galileo</span>
+            <a id="open" href="https://cascala.github.io/igalileo/playground/">Edit in Playground ↗</a>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
-  </section>
-  <div class="wrap">
     <nav class="routes" aria-label="Ways to use Galileo">
       <a href="https://github.com/cascala/galileo#try-it">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>
-        <b>Command line ↗</b><span>Explore a formula at the prompt or save a calculation as a script.</span>
+        <b>Command line ↗</b><span>Run calculations and scripts.</span>
       </a>
       <a href="https://cascala.github.io/igalileo/embed/">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 8h20m-16-2.5h.1m2.5 0h.1M8 12l-2 2 2 2m8-4 2 2-2 2m-3-5-2 6"/></svg>
-        <b>Browser plugin ↗</b><span>Embed calculations that readers can edit and run on a web page.</span>
+        <b>Browser plugin ↗</b><span>Embed interactive formulas.</span>
       </a>
       <a href="https://github.com/cascala/galileo#ai-assistants-mcp">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m7.6 10.5 7.7-4m-7.7 7 7.7 4"/></svg>
-        <b>MCP ↗</b><span>Let an AI assistant check its work through the Model Context Protocol.</span>
+        <b>MCP ↗</b><span>Let AI assistants check math.</span>
       </a>
       <a href="https://cascala.github.io/igalileo/lab/lab/index.html">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="15" height="20" rx="2"/><path d="M3 7h4m-4 5h4m-4 5h4m4-10h5m-5 4h5"/></svg>
-        <b>Jupyter ↗</b><span>Keep calculations, plots and the reasoning behind them in one notebook.</span>
+        <b>Jupyter ↗</b><span>Combine math, plots and notes.</span>
       </a>
     </nav>
-    <div class="more">
-      <a href="https://cascala.github.io/igalileo/playground/#lesson/galileo-tour">Guided tour ↗</a>
-      <a href="https://github.com/cascala/galileo">Galileo source ↗</a>
-      <a href="https://github.com/cascala/igalileo">iGalileo ↗</a>
-    </div>
-  </div>
-  <section id="grv" class="wrap" aria-labelledby="grv-title">
+  </section>
+  <section class="wrap" id="grv" aria-labelledby="grv-title">
     <div class="split">
-      <div>
-        <p class="eyebrow">02 &nbsp;/&nbsp; Open source &nbsp; · &nbsp; SuperCollider</p>
+      <div class="overview">
+        <p class="eyebrow">02 &nbsp;/&nbsp; SuperCollider</p>
         <h2 id="grv-title">GRV-8</h2>
         <p class="lead">A programmable groovebox for electronic music.</p>
-        <p>Tap out a rhythm on the sixteen-step grid, shape the sound with eight knobs or edit the same pattern as live code. GRV-8 runs in your browser and works offline after the first visit.</p>
-        <div class="actions">
-          <a class="btn" href="https://esch.nyc/grv8/">Try GRV-8 ↗</a>
-          <a href="https://github.com/jorisesch/grv8">GRV-8 on GitHub ↗</a>
-        </div>
+        <p>Tap out a rhythm on the sixteen-step grid, shape the sound with eight knobs or edit the same pattern as live code. It runs in your browser and works offline after the first visit.</p>
       </div>
       <div class="instrument">
         <div id="player">
@@ -156,6 +148,16 @@
         <dialog aria-label="GRV-8 player"><button id="closeImg" autofocus>Close ×</button></dialog>
       </div>
     </div>
+    <nav class="routes" aria-label="Ways to use GRV-8">
+      <a href="https://github.com/jorisesch/grv8">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+        <b>Code ↗</b><span>Explore the GRV-8 source on GitHub.</span>
+      </a>
+      <a href="https://esch.nyc/grv8/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 8h20m-16-2.5h.1m2.5 0h.1M10.5 11.5l5 3-5 3Z"/></svg>
+        <b>Web ↗</b><span>Try GRV-8 in your browser.</span>
+      </a>
+    </nav>
   </section>
 </main>
 <footer class="wrap">
