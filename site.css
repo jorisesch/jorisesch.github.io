@@ -53,7 +53,7 @@ p.eyebrow{color:var(--accent);margin-bottom:19px;letter-spacing:.1em}
   white-space:nowrap;padding:13px 18px;border-radius:5px;background:var(--button);color:white;letter-spacing:-.015em}
 .btn:hover{background:var(--accent);text-decoration:none}
 
-/* A question, three choices and the corresponding calculation. */
+/* The plot gallery and the five calculation examples share one card. */
 #examples,.instrument{border:1px solid var(--rule);border-radius:12px;box-shadow:0 4px 12px #14212b05}
 #examples{display:flex;flex-direction:column;background:var(--alt);padding:17px 23px 12px}
 .example-head{justify-content:space-between;gap:8px}
@@ -243,17 +243,27 @@ audio{width:100%}
 
 /* Keep the content below the carousel stationary while the six topics rotate. */
 #examples{container-type:inline-size}
-.context{min-height:108px}
-.cell{min-height:215px}
-@container (max-width:430px){.cell{min-height:236px}}
-@container (max-width:390px){.context{min-height:130px}}
-@container (max-width:348px){.context{min-height:152px}}
+.example-body{display:flex;flex-direction:column;flex:1;--context-margin:28px;--story-h:108px;--cell-h:215px}
+.context{min-height:var(--story-h)}
+.cell{min-height:var(--cell-h)}
+.is-plot .cell{min-height:calc(var(--story-h) + var(--context-margin) + var(--cell-h))}
+.is-plot .result,.is-plot #hint{display:none}
+.is-plot pre{min-height:calc(2.9em + 22px)}
+#plotBox{flex:1;min-height:132px;position:relative;margin:5px 0 10px}
+#plot{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#plot:active{cursor:grabbing}
+#plotMotion{position:absolute;bottom:0;right:0;display:grid;place-items:center;border:1px solid #bbbcb4;
+  background:var(--alt);width:34px;height:34px;border-radius:50%;color:var(--quiet)}
+#plotMotion:hover{border-color:var(--accent);color:var(--accent)}
+@container (max-width:430px){.example-body{--cell-h:236px}}
+@container (max-width:363px){.is-plot pre{min-height:calc(4.35em + 22px)}}
+@container (max-width:390px){.example-body{--story-h:130px}}
+@container (max-width:348px){.example-body{--story-h:152px}}
 @media(max-width:650px){
-  .context{min-height:99px}
-  .cell{min-height:212px}
-  @container (max-width:430px){.cell{min-height:232px}}
-  @container (max-width:410px){.context{min-height:127px}}
-  @container (max-width:365px){.context{min-height:148px}}
-  @container (max-width:305px){.cell{min-height:252px}}
-  @container (max-width:287px){.context{min-height:168px}.cell{min-height:270px}}
+  .example-body{--context-margin:24px;--story-h:99px;--cell-h:212px}
+  @container (max-width:430px){.example-body{--cell-h:232px}}
+  @container (max-width:410px){.example-body{--story-h:127px}}
+  @container (max-width:365px){.example-body{--story-h:148px}}
+  @container (max-width:305px){.example-body{--cell-h:252px}}
+  @container (max-width:287px){.example-body{--story-h:168px;--cell-h:270px}}
 }

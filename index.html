@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Joris Esch — Selected work</title>
-  <meta name="description" content="Explore two open-source projects by Joris Esch. Check a symbolic calculation with Galileo and play First Light on GRV-8, a programmable groovebox.">
+  <meta name="description" content="Explore two open-source projects by Joris Esch. Explore a 3D plot with Galileo and play First Light on GRV-8, a programmable groovebox.">
   <meta name="theme-color" content="#f8f6ef">
   <link rel="canonical" href="https://esch.nyc/">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
@@ -22,8 +22,9 @@
   <meta name="twitter:description" content="Explore Galileo and GRV-8, two open-source projects in mathematics and music.">
   <meta name="twitter:image" content="https://esch.nyc/assets/selected-work.jpg">
   <meta name="twitter:image:alt" content="Joris Esch — Galileo and GRV-8">
-  <link rel="stylesheet" href="site.css?v=3">
-  <script defer src="site.js?v=3"></script>
+  <link rel="stylesheet" href="site.css?v=4">
+  <script defer src="plots.js?v=4"></script>
+  <script defer src="site.js?v=4"></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">Skip to content</a>
@@ -64,28 +65,36 @@
         <div class="example-head">
           <select hidden id="example" aria-label="Choose a Galileo example"></select>
           <div class="controls" role="group" aria-label="Example navigation" hidden>
-            <button id="rotate" aria-label="Pause automatic rotation" aria-controls="headline">
+            <button id="rotate" aria-label="Pause slideshow" aria-controls="exampleBody">
               <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4 3H8V17H4Z M12 3H16V17H12Z"/></svg>
             </button>
-            <button id="prev" aria-label="Previous example" aria-controls="headline">←</button>
+            <button id="prev" aria-label="Previous example" aria-controls="exampleBody">←</button>
             <div id="dots" role="group" aria-label="Jump to an example"></div>
-            <button id="next" aria-label="Next example" aria-controls="headline">→</button>
+            <button id="next" aria-label="Next example" aria-controls="exampleBody">→</button>
           </div>
         </div>
-        <div class="context" aria-live="polite" aria-atomic="true">
-          <h3 id="headline">Can Galileo catch an AI’s mistake?</h3>
-          <p id="story">An AI proposes x sin(x) as an antiderivative of x cos(x). Via MCP, it can ask Galileo to differentiate its answer and subtract x cos(x). A correct answer leaves zero.</p>
-        </div>
-        <div class="cell">
-          <div class="choices" id="choices" role="group" aria-label="Compare expressions" hidden></div>
-          <div aria-live="polite" aria-atomic="true">
-            <pre><code id="input">simplify(deriv(x*sin(x), x) - x*cos(x))</code></pre>
-            <div class="result"><span class="eyebrow">Result</span><code id="result">sin(x)</code></div>
-            <p id="hint">The extra sin(x) reveals a missing term. Which correction makes the error disappear?</p>
+        <div class="example-body" id="exampleBody">
+          <div class="context" aria-live="polite" aria-atomic="true">
+            <h3 id="headline">What happens at the peak?</h3>
+            <p id="story">The sombrero surface is made by spinning the curve sin(r)/r around its vertical axis. At the center the formula divides zero by zero. What height belongs there?</p>
           </div>
-          <div class="cellbottom">
-            <span>Precomputed with Galileo</span>
-            <a id="open" href="https://cascala.github.io/igalileo/playground/">Edit in Playground ↗</a>
+          <div class="cell">
+            <div id="plotBox" hidden>
+              <canvas id="plot" tabindex="0" role="img"></canvas>
+              <button id="plotMotion" aria-label="Pause plot" aria-controls="plot">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4 3H8V17H4Z M12 3H16V17H12Z"/></svg>
+              </button>
+            </div>
+            <div class="choices" id="choices" role="group" aria-label="Compare expressions" hidden></div>
+            <div aria-live="polite" aria-atomic="true">
+              <pre><code id="input">limit(sin(r)/r, r, 0)</code></pre>
+              <div class="result"><span class="eyebrow">Result</span><code id="result">1</code></div>
+              <p id="hint">The height approaches one as the radius tends to zero.</p>
+            </div>
+            <div class="cellbottom">
+              <span id="guidance">Precomputed with Galileo</span>
+              <a id="open" href="https://cascala.github.io/igalileo/playground/">Edit in Playground ↗</a>
+            </div>
           </div>
         </div>
       </section>

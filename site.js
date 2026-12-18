@@ -15,16 +15,14 @@ function motionButton(button, active, label) {
 
 const examples = [
   {
-    topic: 'AI verification',
-    title: byId('headline').textContent,
-    story: byId('story').textContent,
-    prompt: 'Choose a correction to the proposed answer',
+    topic: 'Plots in motion',
+    title: 'Plots in motion',
+    story: 'Explore a surface, a knot and an animated curve.',
+    prompt: 'Choose a Galileo plot',
     cases: [
-      ['Original', byId('input').textContent, byId('result').textContent, byId('hint').textContent],
-      ['+ cos(x)', 'simplify(deriv(x*sin(x) + cos(x), x) - x*cos(x))', '0',
-       'The derivative of cos(x) is −sin(x). That cancels the extra term, so the correction works for every x.'],
-      ['− cos(x)', 'simplify(deriv(x*sin(x) - cos(x), x) - x*cos(x))', '2*sin(x)',
-       'Subtracting cos(x) adds another sin(x) when you differentiate. The error doubles.']
+      ['Sombrero', plotCodes[0]],
+      ['Trefoil', plotCodes[1]],
+      ['Lissajous', plotCodes[2]]
     ]
   },
   {
@@ -111,13 +109,14 @@ function setupExamples() {
   const select = byId('example');
   const choices = byId('choices');
   const rotate = byId('rotate');
+  const showPlot = setupPlots();
   const selections = examples.map(() => 0);
   const dots = examples.map(({topic}, i) => {
     select.add(new Option(topic, i));
     const dot = document.createElement('button');
     dot.title = topic;
     dot.setAttribute('aria-label', topic + ', example ' + (i + 1) + ' of ' + examples.length);
-    dot.setAttribute('aria-controls', 'headline');
+    dot.setAttribute('aria-controls', 'exampleBody');
     dot.onclick = () => navigate(i);
     byId('dots').append(dot);
     return dot;
@@ -125,7 +124,7 @@ function setupExamples() {
 
   function choose(i) {
     selections[select.selectedIndex] = i;
-    const [,code,value,hint] = examples[select.selectedIndex].cases[i];
+    const [,code,value = '',hint = ''] = examples[select.selectedIndex].cases[i];
     for (const [n,button] of [...choices.children].entries()) {
       button.setAttribute('aria-pressed', String(i === n));
     }
@@ -133,11 +132,14 @@ function setupExamples() {
     byId('result').textContent = value;
     byId('hint').textContent = hint;
     byId('open').href = playground(code);
+    showPlot(select.selectedIndex === 0 ? i : null);
   }
   function show(n) {
     const i = (n + examples.length) % examples.length;
     const item = examples[i];
     select.selectedIndex = i;
+    section.classList.toggle('is-plot', i === 0);
+    section.querySelector('.context').hidden = i === 0;
     dots.forEach((dot, j) => {
       if (i === j) dot.setAttribute('aria-current', 'true');
       else dot.removeAttribute('aria-current');
@@ -148,7 +150,7 @@ function setupExamples() {
     choices.replaceChildren(...item.cases.map(([label], j) => {
       const button = document.createElement('button');
       button.textContent = label;
-      button.setAttribute('aria-controls', 'input result hint');
+      button.setAttribute('aria-controls', i === 0 ? 'input plot' : 'input result hint');
       button.addEventListener('click', () => choose(j));
       return button;
     }));
@@ -169,7 +171,7 @@ function setupExamples() {
   }
   function setRotation(on) {
     automatic = on;
-    motionButton(rotate, on, on ? 'Pause automatic rotation' : 'Start automatic rotation');
+    motionButton(rotate, on, on ? 'Pause slideshow' : 'Start slideshow');
     section.querySelectorAll('[aria-live]').forEach(el => el.setAttribute('aria-live', on ? 'off' : 'polite'));
     schedule();
   }
