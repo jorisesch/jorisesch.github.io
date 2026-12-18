@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="Explore Galileo and GRV-8, two open-source projects in mathematics and music.">
   <meta name="twitter:image" content="https://esch.nyc/assets/selected-work.jpg">
   <meta name="twitter:image:alt" content="Joris Esch — Galileo and GRV-8">
-  <link rel="stylesheet" href="site.css?v=5">
+  <link rel="stylesheet" href="site.css?v=6">
   <script defer src="plots.js?v=4"></script>
   <script defer src="site.js?v=4"></script>
 </head>
@@ -54,12 +54,20 @@
         </div>
         <p class="lead"><em>The power of symbolic mathematics in a remarkably compact language.</em></p>
         <p>Galileo can simplify a formula before any numbers are known. The same syntax works at the command line, in a browser plugin, in Jupyter and with AI assistants via MCP.</p>
-        <div class="actions">
-          <a class="btn" href="https://cascala.github.io/igalileo/">Explore Galileo ↗</a>
-          <a href="https://cascala.github.io/igalileo/playground/#lesson/galileo-tour"><span>Guided </span>tour ↗</a>
-          <a href="https://github.com/cascala/galileo">Source ↗</a>
-          <a href="https://github.com/cascala/igalileo">iGalileo ↗</a>
-        </div>
+        <nav class="actions" aria-label="Galileo links">
+          <a class="btn" href="https://cascala.github.io/igalileo/" aria-label="Web — open Galileo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+            Web ↗
+          </a>
+          <a href="https://github.com/cascala/galileo" aria-label="Code — Galileo on GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+            Code ↗
+          </a>
+          <a href="https://cascala.github.io/igalileo/playground/#lesson/galileo-tour" aria-label="Guide — Take the interactive Galileo tour" title="Take the interactive Galileo tour">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+            Guide ↗
+          </a>
+        </nav>
       </div>
       <section id="examples" aria-roledescription="carousel" aria-label="Interactive Galileo examples">
         <div class="example-head">
@@ -125,6 +133,20 @@
         <h2 id="grv-title">GRV-8</h2>
         <p class="lead">A programmable groovebox for electronic music.</p>
         <p>Tap out a rhythm on the sixteen-step grid, shape the sound with eight knobs or edit the same pattern as live code. It runs in your browser and works offline after the first visit.</p>
+        <nav class="actions" aria-label="GRV-8 links">
+          <a class="btn" href="https://esch.nyc/grv8/" aria-label="Web — open GRV-8">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+            Web ↗
+          </a>
+          <a href="https://github.com/jorisesch/grv8" aria-label="Code — GRV-8 on GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
+            Code ↗
+          </a>
+          <a href="https://esch.nyc/grv8/manual/#start" aria-label="Guide — Get started with the illustrated GRV-8 manual" title="Get started with the illustrated GRV-8 manual">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+            Guide ↗
+          </a>
+        </nav>
       </div>
       <div class="instrument">
         <div id="player">
@@ -157,16 +179,6 @@
         <dialog aria-label="GRV-8 player"><button id="closeImg" autofocus>Close ×</button></dialog>
       </div>
     </div>
-    <nav class="routes" aria-label="Ways to use GRV-8">
-      <a href="https://github.com/jorisesch/grv8">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
-        <b>Code ↗</b><span>Explore the GRV-8 source on GitHub.</span>
-      </a>
-      <a href="https://esch.nyc/grv8/">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 8h20m-16-2.5h.1m2.5 0h.1M10.5 11.5l5 3-5 3Z"/></svg>
-        <b>Web ↗</b><span>Try GRV-8 in your browser.</span>
-      </a>
-    </nav>
   </section>
 </main>
 <footer class="wrap">
