@@ -295,14 +295,14 @@ function setupPreview() {
     if (dialog.open) return dialog.close();
     instrument.style.height = instrument.offsetHeight + 'px';
     movePlayer(dialog);
-    zoom.setAttribute('aria-label', 'Shrink GRV-8 player');
+    zoom.setAttribute('aria-label', 'Shrink GRV8 player');
     dialog.showModal();
   };
   byId('closeImg').onclick = () => dialog.close();
   dialog.onclose = () => {
     movePlayer(instrument, dialog);
     instrument.style.height = '';
-    zoom.setAttribute('aria-label', 'Enlarge GRV-8 player');
+    zoom.setAttribute('aria-label', 'Enlarge GRV8 player');
     zoom.focus({preventScroll:true});
   };
 }
