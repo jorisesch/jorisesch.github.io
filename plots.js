@@ -243,7 +243,7 @@ function setupPlots() {
     byId('guidance').textContent = i === null ? 'Precomputed with Galileo' :
       i === 2 ? 'Drag to trace' : 'Drag to rotate';
     if (i !== null) {
-      canvas.setAttribute('aria-label',labels[i] + ' Use the arrow keys to explore. Space toggles motion.');
+      canvas.setAttribute('aria-label',labels[i] + ' Use the arrow keys to explore. Space toggles motion');
       angle = [.65,.03,.45][i];
       tilt = i === 0 ? .35 : 1.12;
       resize();
