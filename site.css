@@ -45,7 +45,6 @@ h1{font-size:25px;font-weight:600;letter-spacing:-.055em}
 .orbit{width:45%;height:auto;margin-block:-17px -10px}
 h2,h3{font:400 1em/1.04 var(--serif);letter-spacing:-.055em}
 h2{font-size:clamp(76px,7.4vw,102px);line-height:.95}
-#music-title .dot{display:inline-block;width:.17em;height:.17em;margin-left:.1em;border-radius:50%;background:#e04622;vertical-align:.06em}
 p.eyebrow{color:var(--accent);margin-bottom:19px;letter-spacing:.1em}
 .lead{font:400 clamp(23px,2.1vw,28px)/1.18 var(--serif);letter-spacing:-.022em;color:var(--ink);margin:15px 0 12px}
 .overview>p:not([class]){font-size:16px;line-height:1.55}
