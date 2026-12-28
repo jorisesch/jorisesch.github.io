@@ -45,7 +45,7 @@ h1{font-size:25px;font-weight:600;letter-spacing:-.055em}
 .orbit{width:45%;height:auto;margin-block:-17px -10px}
 h2,h3{font:400 1em/1.04 var(--serif);letter-spacing:-.055em}
 h2{font-size:clamp(76px,7.4vw,102px);line-height:.95}
-#grv-title .dot{display:inline-block;width:.17em;height:.17em;margin-left:.1em;border-radius:50%;background:#e04622;vertical-align:.06em}
+#music-title .dot{display:inline-block;width:.17em;height:.17em;margin-left:.1em;border-radius:50%;background:#e04622;vertical-align:.06em}
 p.eyebrow{color:var(--accent);margin-bottom:19px;letter-spacing:.1em}
 .lead{font:400 clamp(23px,2.1vw,28px)/1.18 var(--serif);letter-spacing:-.022em;color:var(--ink);margin:15px 0 12px}
 .overview>p:not([class]){font-size:16px;line-height:1.55}
@@ -109,11 +109,11 @@ pre{padding:11px 12px;background:var(--paper);border-radius:5px}
 .routes b{color:var(--ink);font-size:17px;letter-spacing:-.025em;font-weight:600}
 .routes span{grid-column:2;text-wrap:pretty}
 .routes a:hover b{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
-#grv .overview{max-width:50ch}
+#music .overview{max-width:50ch}
 footer{border-top:1px solid var(--rule);gap:16px;padding:7px 0 10px;font-weight:600;flex-wrap:wrap;color:var(--quiet)}
 footer span{color:var(--ink);font-size:16px;letter-spacing:-.03em;margin-right:auto}
 
-/* GRV8 player */
+/* SuperCollider player */
 .instrument{overflow:hidden;min-width:0}
 .monitor{position:relative;aspect-ratio:1440/762;background:#19191b}
 #zoom,#song,#zoom img{position:absolute;inset:0;display:block;width:100%;height:100%}
@@ -168,7 +168,7 @@ audio{width:100%}
   .orbit{width:40%;max-width:190px;margin-block:0}
   .lead{font-size:25px;margin:10px 0}
   .actions{margin-top:14px;column-gap:24px}
-  #grv .overview{max-width:none}
+  #music .overview{max-width:none}
   .routes{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0}
   .routes a{font-size:14px;padding-inline:15px 0}
   .routes a:nth-child(odd){padding-inline:0 15px;border-left:none}
