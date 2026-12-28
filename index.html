@@ -3,72 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Joris Esch — Selected work</title>
-  <meta name="description" content="Explore two open-source projects by Joris Esch. Explore a 3D plot with Galileo and play First Light on GRV8, a programmable groovebox.">
-  <meta name="theme-color" content="#f8f6ef">
-  <link rel="canonical" href="https://esch.nyc/">
-  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <title>Joris Esch</title>
+  <meta name="description" content="Two open-source projects by Joris Esch, a language for symbolic mathematics and a groovebox built with SuperCollider">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://jorisesch.github.io/">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg?v=2">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://esch.nyc/">
-  <meta property="og:title" content="Joris Esch — Selected work">
-  <meta property="og:description" content="Galileo and GRV8, two open-source projects in symbolic mathematics and electronic music.">
-  <meta property="og:image" content="https://esch.nyc/assets/selected-work.jpg?v=2">
+  <meta property="og:url" content="https://jorisesch.github.io/">
+  <meta property="og:title" content="Joris Esch">
+  <meta property="og:description" content="Galileo and SuperCollider, two open-source projects in symbolic mathematics and electronic music">
+  <meta property="og:image" content="https://jorisesch.github.io/assets/selected-work.jpg?v=3">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Joris Esch, selected work. Galileo and GRV8 alongside a family of ellipses around an orange disc.">
+  <meta property="og:image:alt" content="Joris Esch, selected work. Galileo and SuperCollider alongside a family of ellipses around an orange disc">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Joris Esch — Selected work">
-  <meta name="twitter:description" content="Explore Galileo and GRV8, two open-source projects in mathematics and music.">
-  <meta name="twitter:image" content="https://esch.nyc/assets/selected-work.jpg?v=2">
-  <meta name="twitter:image:alt" content="Joris Esch — Galileo and GRV8">
-  <link rel="stylesheet" href="site.css?v=7">
-  <script defer src="plots.js?v=4"></script>
-  <script defer src="site.js?v=5"></script>
+  <meta name="twitter:title" content="Joris Esch">
+  <meta name="twitter:description" content="Explore Galileo and SuperCollider, two open-source projects in mathematics and music">
+  <meta name="twitter:image" content="https://jorisesch.github.io/assets/selected-work.jpg?v=3">
+  <meta name="twitter:image:alt" content="Joris Esch — Galileo and SuperCollider">
+  <link rel="stylesheet" href="site.css?v=9">
+  <script defer src="plots.js?v=6"></script>
+  <script defer src="site.js?v=8"></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">Skip to content</a>
 <header class="wrap">
-  <h1><a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="36" alt="">Joris Esch</a></h1>
+  <h1><a class="brand" href="#top">Joris Esch</a></h1>
   <nav class="site-nav" aria-label="Main">
     <a href="#galileo">Galileo</a>
-    <a href="#grv">GRV8</a>
-    <a href="https://www.linkedin.com/in/jorisesch/">LinkedIn ↗</a>
-    <a href="https://github.com/jorisesch">GitHub ↗</a>
+    <a href="#music">SuperCollider</a>
+    <a href="https://www.linkedin.com/in/jorisesch/">LinkedIn <span class="external" aria-hidden="true">↗</span></a>
+    <a href="https://github.com/jorisesch">GitHub <span class="external" aria-hidden="true">↗</span></a>
   </nav>
 </header>
-<main id="main">
-  <div class="wrap introduction">
-    <span class="eyebrow">Selected work</span>
-    <p>Two of my open-source projects explore what a few symbols can express, from the curvature of spacetime to the rhythm of a bass line.</p>
-  </div>
-  <section class="wrap" id="galileo" aria-labelledby="galileo-title">
-    <div class="split">
-      <div class="overview">
-        <div class="identity">
-          <div>
-            <p class="eyebrow">01 &nbsp;/&nbsp; Computer algebra</p>
-            <h2 id="galileo-title">Galileo</h2>
-          </div>
-          <img class="orbit" alt="A family of ellipses surrounding an orange disc" src="assets/orbit.svg" width="640" height="510">
-        </div>
-        <p class="lead"><em>The power of symbolic mathematics in a remarkably compact language.</em></p>
-        <p>Galileo can simplify a formula before any numbers are known. The same syntax works at the command line, in a browser plugin, in Jupyter and with AI assistants via MCP.</p>
+<main class="wrap" id="main">
+  <p class="intro">Two open-source projects I’ve been working on</p>
+  <section id="galileo" aria-labelledby="galileo-title">
+    <div class="entry">
+      <div class="description">
+        <h2 id="galileo-title">Galileo</h2>
+        <p>A compact language for symbolic mathematics. The same expressions work in a browser, at the command line, in Jupyter and with AI assistants via MCP</p>
         <nav class="actions" aria-label="Galileo links">
-          <a class="btn" href="https://cascala.github.io/igalileo/" aria-label="Web — open Galileo">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
-            Web ↗
-          </a>
-          <a href="https://github.com/cascala/galileo" aria-label="Code — Galileo on GitHub">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
-            Code ↗
-          </a>
-          <a href="https://cascala.github.io/igalileo/playground/#lesson/galileo-tour" aria-label="Guide — Take the interactive Galileo tour" title="Take the interactive Galileo tour">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
-            Guide ↗
-          </a>
+          <a href="https://cascala.github.io/igalileo/" aria-label="Web — open Galileo">Web</a>
+          <a href="https://github.com/cascala/galileo" aria-label="Code — Galileo on GitHub">Code</a>
+          <a href="https://cascala.github.io/igalileo/playground/#lesson/galileo-tour" aria-label="Guide — Take the interactive Galileo tour" title="Take the interactive Galileo tour">Guide</a>
         </nav>
       </div>
+      <button class="drawing" id="showExamples" aria-expanded="false" aria-controls="gallery" hidden>
+        <img src="assets/surface.svg" width="232" height="126" alt="">
+        <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg><span>View examples</span></span>
+      </button>
+    </div>
+    <div id="gallery" class="demo">
       <section id="examples" aria-roledescription="carousel" aria-label="Interactive Galileo examples">
         <div class="example-head">
           <select hidden id="example" aria-label="Choose a Galileo example"></select>
@@ -97,97 +84,92 @@
             <div aria-live="polite" aria-atomic="true">
               <pre><code id="input">limit(sin(r)/r, r, 0)</code></pre>
               <div class="result"><span class="eyebrow">Result</span><code id="result">1</code></div>
-              <p id="hint">The height approaches one as the radius tends to zero.</p>
+              <p id="hint">The height approaches one as the radius tends to zero</p>
             </div>
             <div class="cellbottom">
               <span id="guidance">Precomputed with Galileo</span>
-              <a id="open" href="https://cascala.github.io/igalileo/playground/">Edit in Playground ↗</a>
+              <a id="open" href="https://cascala.github.io/igalileo/playground/">Edit in Playground <span class="external" aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
       </section>
-    </div>
+
     <nav class="routes" aria-label="Ways to use Galileo">
       <a href="https://github.com/cascala/galileo#try-it">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>
-        <b>Command line ↗</b><span>Run calculations and scripts.</span>
+        <b>Command line <span class="external" aria-hidden="true">↗</span></b><span>Run calculations and scripts</span>
       </a>
       <a href="https://cascala.github.io/igalileo/embed/">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 8h20m-16-2.5h.1m2.5 0h.1M8 12l-2 2 2 2m8-4 2 2-2 2m-3-5-2 6"/></svg>
-        <b>Browser plugin ↗</b><span>Embed interactive formulas.</span>
+        <b>Browser plugin <span class="external" aria-hidden="true">↗</span></b><span>Embed interactive formulas</span>
       </a>
       <a href="https://github.com/cascala/galileo#ai-assistants-mcp">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m7.6 10.5 7.7-4m-7.7 7 7.7 4"/></svg>
-        <b>MCP ↗</b><span>Let AI assistants check math.</span>
+        <b>MCP <span class="external" aria-hidden="true">↗</span></b><span>Let AI assistants check math</span>
       </a>
       <a href="https://cascala.github.io/igalileo/lab/lab/index.html">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="15" height="20" rx="2"/><path d="M3 7h4m-4 5h4m-4 5h4m4-10h5m-5 4h5"/></svg>
-        <b>Jupyter ↗</b><span>Combine math, plots and notes.</span>
+        <b>Jupyter <span class="external" aria-hidden="true">↗</span></b><span>Combine math, plots and notes</span>
       </a>
     </nav>
+    </div>
   </section>
-  <section class="wrap" id="grv" aria-labelledby="grv-title">
-    <div class="split">
-      <div class="overview">
-        <p class="eyebrow">02 &nbsp;/&nbsp; SuperCollider</p>
-        <h2 id="grv-title">GRV8<span class="dot" aria-hidden="true"></span></h2>
-        <p class="lead">A programmable groovebox for electronic music.</p>
-        <p>Tap out a rhythm on the sixteen-step grid, shape the sound with eight knobs or edit the same pattern as live code. It runs in your browser and works offline after the first visit.</p>
-        <nav class="actions" aria-label="GRV8 links">
-          <a class="btn" href="https://grv8.music/" aria-label="Web — open GRV8">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
-            Web ↗
-          </a>
-          <a href="https://github.com/jorisesch/grv8" aria-label="Code — GRV8 on GitHub">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>
-            Code ↗
-          </a>
-          <a href="https://grv8.music/manual/#start" aria-label="Guide — Get started with the illustrated GRV8 manual" title="Get started with the illustrated GRV8 manual">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
-            Guide ↗
-          </a>
+  <section id="music" aria-labelledby="music-title">
+    <div class="entry">
+      <div class="description">
+        <h2 id="music-title">SuperCollider</h2>
+        <p>A groovebox that runs in the browser. You can tap out a rhythm on a sixteen-step grid, then edit the pattern in code</p>
+        <nav class="actions" aria-label="SuperCollider links">
+          <a href="https://jorisesch.github.io/supercollider/" aria-label="Web — open SuperCollider">Web</a>
+          <a href="https://github.com/jorisesch/supercollider" aria-label="Code — SuperCollider on GitHub">Code</a>
         </nav>
       </div>
+      <button class="drawing" id="showMusic" aria-expanded="false" aria-controls="listening" hidden>
+        <img src="assets/rhythm.svg" width="232" height="126" alt="">
+        <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l9 6-9 6Z"/></svg><span>Play Vivaldi</span><small>0:16</small></span>
+      </button>
+    </div>
+    <div id="listening" class="demo">
       <div class="instrument">
         <div id="player">
           <div class="monitor">
-            <video id="song" playsinline preload="none" aria-label="First Light played on GRV8">
-              <source src="assets/first-light.mp4?v=2" type="video/mp4">
-              <source src="assets/first-light.mp3" type="audio/mpeg">
+            <video id="song" playsinline preload="none" aria-label="Vivaldi played on SuperCollider">
+              <source src="assets/vivaldi.mp4" type="video/mp4">
+              <source src="assets/vivaldi.mp3" type="audio/mpeg">
             </video>
-            <a id="zoom" href="assets/first-light.gif?v=2" aria-label="Enlarge GRV8 player">
-              <img id="preview" width="1440" height="762" data-still="assets/grv8.png" alt="First Light on the GRV8 step sequencer" hidden>
-              <noscript><img width="1440" height="762" loading="lazy" src="assets/grv8.png" alt="First Light on GRV8"></noscript>
+            <a id="zoom" href="assets/vivaldi.gif" aria-label="Enlarge SuperCollider player">
+              <img id="preview" width="1440" height="762" data-still="assets/groovebox.png" alt="Vivaldi on the SuperCollider step sequencer" hidden>
+              <noscript><img width="1440" height="762" loading="lazy" src="assets/groovebox.png" alt="Vivaldi on SuperCollider"></noscript>
               <span aria-hidden="true">⤢</span>
             </a>
             <button id="motion" aria-label="Pause animation" hidden>
               <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4 3H8V17H4Z M12 3H16V17H12Z"/></svg>
             </button>
           </div>
-          <noscript><audio controls preload="none" src="assets/first-light.mp3"></audio></noscript>
+          <noscript><audio controls preload="none" src="assets/vivaldi.mp3"></audio></noscript>
           <div class="sample" hidden>
             <button class="btn" id="play" aria-controls="song" aria-describedby="trackTitle">
               <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 2L18 10 5 18Z"/></svg>
               <span>Play sample</span>
             </button>
-            <strong id="trackTitle">First Light</strong>
+            <strong id="trackTitle">Vivaldi</strong>
             <canvas id="waveform" width="600" height="68" aria-hidden="true"></canvas>
             <span id="elapsed">0:16</span>
           </div>
           <p id="audioError" role="status" hidden></p>
         </div>
-        <dialog aria-label="GRV8 player"><button id="closeImg" autofocus>Close ×</button></dialog>
+        <dialog aria-label="SuperCollider player"><button id="closeImg" autofocus>Close ×</button></dialog>
       </div>
     </div>
   </section>
 </main>
 <footer class="wrap">
-  <span>Joris Esch</span>
+  <img class="signature" src="assets/mark.svg?v=2" width="22" height="22" alt="">
   <nav class="site-nav" aria-label="Footer">
     <a href="#galileo">Galileo</a>
-    <a href="#grv">GRV8</a>
-    <a href="https://www.linkedin.com/in/jorisesch/">LinkedIn ↗</a>
-    <a href="https://github.com/jorisesch">GitHub ↗</a>
+    <a href="#music">SuperCollider</a>
+    <a href="https://www.linkedin.com/in/jorisesch/">LinkedIn <span class="external" aria-hidden="true">↗</span></a>
+    <a href="https://github.com/jorisesch">GitHub <span class="external" aria-hidden="true">↗</span></a>
   </nav>
 </footer>
 </body>

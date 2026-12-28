@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://music.esch.nyc/">
+  <link rel="apple-touch-icon" href="/grv8/icon-180.png">
+  <link rel="icon" href="/grv8/icon-180.png">
+  <title>GRV8 has moved to music.esch.nyc</title>
+  <script src="/grv8/move.js"></script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://music.esch.nyc/"><style>main { visibility: visible !important; } .songs, .app, .none { display: none; }</style></noscript>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: #0b0b0c; color: #d9d9db;
+      font: 400 17px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { width: min(520px, 100%); visibility: hidden; }
+    html.browser main, html.app main { visibility: visible; }
+    .brand { font-weight: 800; letter-spacing: 0.04em; color: #f2f2f3; }
+    .brand i { display: inline-block; width: 7px; height: 7px; margin-left: 4px; border-radius: 50%; background: #ff4f2e; }
+    h1 { font-size: 30px; line-height: 1.2; margin: 14px 0 12px; color: #f2f2f3; }
+    a { color: #f2f2f3; text-decoration-color: #ff4f2e; text-underline-offset: 3px; }
+    button { display: block; width: 100%; min-height: 52px; margin: 12px 0; padding: 12px 18px; border-radius: 3px; border: 1px solid #2a2a2e;
+      background: #232326; color: #f2f2f3; font: 700 16px/1.3 inherit; font-family: inherit; cursor: pointer; }
+    button.main { background: #ff4f2e; border-color: #ff4f2e; color: #0b0b0c; }
+    button:focus-visible, a:focus-visible { outline: 2px solid #f2f2f3; outline-offset: 3px; }
+    ol { padding-left: 22px; } li { margin: 10px 0; }
+    .small { font-size: 14px; color: #a0a0a7; }
+    html.browser .if-app, html.app .if-browser, html.none .if-songs, html.songs .if-none { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">GRV8<i></i></div>
+    <h1>GRV8 has moved to music.esch.nyc</h1>
+
+    <section class="if-browser">
+      <p>You have <span id="what"></span> on this device. Take them along: the new address can't see them by itself. It asks you to sign in with Google, and then keeps them in the cloud.</p>
+      <button id="move" class="main" type="button">Move my songs to music.esch.nyc</button>
+      <p id="big" hidden><b>That is too much for a link.</b> Save it to a file, then open it at music.esch.nyc: sign in, then SONG, MORE, OPEN A FILE.</p>
+      <button class="save" type="button">Save them to a file</button>
+      <p class="small">Nothing is deleted here, so you can come back and do this again. <a class="there" href="https://music.esch.nyc/">Go on without them</a></p>
+    </section>
+
+    <section class="if-app">
+      <p>This icon still opens the old address. To get the new one:</p>
+      <ol>
+        <li class="if-songs">Save your songs to a file (Save to Files).
+          <button class="save main" type="button">Save my songs to a file</button></li>
+        <li>Open <b>music.esch.nyc</b> in Safari and choose Share, Add to Home Screen.</li>
+        <li class="if-songs">In the new GRV8 sign in, then choose SONG, MORE, OPEN A FILE and pick <b>my-songs</b>.</li>
+        <li>Open it once with a connection. After that it works offline, and you can delete this icon.</li>
+      </ol>
+      <p class="small if-songs">Delete this icon only when your songs are in the new one: they go with it.</p>
+    </section>
+  </main>
+</body>
+</html>

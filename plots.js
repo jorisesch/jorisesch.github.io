@@ -26,8 +26,8 @@ function setupPlots() {
   // then paint the faces from back to front in the current view.
   const points = [], faces = [];
   const palette = [
-    [-.22,[10,61,75]], [-.11,[34,127,132]], [-.01,[123,188,172]],
-    [.1,[244,222,158]], [.27,[253,161,72]], [.62,[248,92,32]], [1,[176,40,14]]
+    [-.22,[36,66,81]], [-.11,[78,119,135]], [-.01,[154,183,186]],
+    [.1,[222,219,196]], [.27,[210,178,138]], [.62,[187,132,87]], [1,[143,83,49]]
   ];
   function color(z) {
     let i = 1;
@@ -60,7 +60,7 @@ function setupPlots() {
       p.v = scale*(p.depth*rise - .84*p.z*up);
     }
     faces.sort((p,q) => p.a.depth-q.a.depth);
-    ctx.strokeStyle = 'rgba(13,44,47,.52)';
+    ctx.strokeStyle = 'rgba(23,48,61,.46)';
     ctx.lineWidth = .52;
     ctx.lineJoin = 'round';
     for (const {a,b,c,d,fill} of faces) {
@@ -127,7 +127,7 @@ function setupPlots() {
     for (const {a,b,c,d,depth} of mesh) {
       const l = Math.max(0,(a.light+b.light+c.light+d.light)/4);
       const t = .5+.5*Math.tanh((depth-250)/550);
-      const base = [18+221*t,108-37*t,117-96*t];
+      const base = [49+145*t,102+34*t,121-29*t];
       ctx.fillStyle = ctx.strokeStyle = 'rgb(' +
         base.map(v => Math.round(v*(.46+.67*l)+65*Math.pow(l,11))) + ')';
       ctx.beginPath();
@@ -150,8 +150,8 @@ function setupPlots() {
     for (let i=0;i<n;i++) {
       const [x,y] = path[(frame+i)%n], [u,v] = path[(frame+i+1)%n];
       const t = i/n;
-      ctx.strokeStyle = t>.85 ? '#e34a19' : 'rgb(' +
-        [178-172*t,201-133*t,194-111*t].map(Math.round) + ')';
+      ctx.strokeStyle = t>.85 ? '#b8814d' : 'rgb(' +
+        [176-141*t,198-116*t,200-97*t].map(Math.round) + ')';
       ctx.lineWidth = 1.5 + 2.5*t;
       ctx.beginPath();
       ctx.moveTo(x*scale,-y*scale);
@@ -164,7 +164,7 @@ function setupPlots() {
     ctx.lineWidth = 3;
     ctx.strokeStyle = '#fffaf1';
     ctx.stroke();
-    ctx.fillStyle = '#d33f15';
+    ctx.fillStyle = '#9f6439';
     ctx.fill();
   }
 
@@ -243,7 +243,7 @@ function setupPlots() {
     byId('guidance').textContent = i === null ? 'Precomputed with Galileo' :
       i === 2 ? 'Drag to trace' : 'Drag to rotate';
     if (i !== null) {
-      canvas.setAttribute('aria-label',labels[i] + ' Use the arrow keys to explore. Space toggles motion.');
+      canvas.setAttribute('aria-label',labels[i] + ' Use the arrow keys to explore. Space toggles motion');
       angle = [.65,.03,.45][i];
       tilt = i === 0 ? .35 : 1.12;
       resize();
