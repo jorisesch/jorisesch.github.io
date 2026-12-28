@@ -222,7 +222,7 @@ function setupPlayer() {
     byId('elapsed').textContent = '0:' + String(Math.max(0, Math.round(duration - time))).padStart(2, '0');
     g.clearRect(0, 0, 600, 68);
     peaks.forEach((peak, i) => {
-      g.fillStyle = i / peaks.length < time / duration ? '#ba381e' : '#899394';
+      g.fillStyle = i / peaks.length < time / duration ? '#406871' : '#a9b5b6';
       g.fillRect(i * 8, 34 - peak, 5, peak * 2);
     });
   }
@@ -306,6 +306,53 @@ function setupPreview() {
     zoom.focus({preventScroll:true});
   };
 }
-setupExamples();
+function disclosure(trigger, panel, openText, onOpen, onClose) {
+  const label = trigger.querySelector('span span');
+  const path = trigger.querySelector('path');
+  const original = path.getAttribute('d');
+  const closedText = label.textContent;
+  panel.hidden = true;
+  trigger.hidden = false;
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    trigger.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? openText : closedText;
+    path.setAttribute('d', open ? 'M3 8h10' : original);
+    if (open) {
+      onOpen();
+      // Keep the disclosure control reachable above the open panel.
+      const bottom = trigger.getBoundingClientRect().bottom;
+      const overflow = panel.getBoundingClientRect().bottom - innerHeight;
+      if (overflow > 0) window.scrollBy(0, Math.max(0, Math.min(bottom - 65, overflow + 12)));
+    } else {
+      onClose?.();
+      trigger.focus({preventScroll:true});
+      trigger.scrollIntoView({block:'nearest'});
+    }
+  }
+  trigger.onclick = () => setOpen(panel.hidden);
+  trigger.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !panel.hidden) setOpen(false);
+  });
+  panel.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !panel.querySelector('dialog[open]')) setOpen(false);
+  });
+}
+
+let galleryReady = false;
+disclosure(byId('showExamples'), byId('gallery'), 'Hide examples', () => {
+  if (!galleryReady) {
+    setupExamples();
+    galleryReady = true;
+  }
+});
+disclosure(byId('showMusic'), byId('listening'), 'Close player',
+  () => byId('play').click(),
+  () => {
+    byId('song').pause();
+    byId('song').currentTime = 0;
+  }
+);
 setupPlayer();
 setupPreview();
