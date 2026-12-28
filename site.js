@@ -212,10 +212,10 @@ function setupPlayer() {
   const error = byId('audioError');
   const g = byId('waveform').getContext('2d');
   // Amplitude peaks from the recording. The waveform doubles as a progress indicator.
-  const peaks = [25, 11, 19, 15, 5, 20, 6, 24, 7, 27, 9, 23, 13, 13, 17, 5, 22, 6, 26, 9, 25, 11, 18, 15, 6, 20, 10, 28, 12, 27, 13, 27, 17, 17, 19, 13, 26, 13, 26, 12, 30, 16, 21, 18, 14, 24, 13, 25, 11, 31, 14, 24, 17, 16, 21, 14, 23, 13, 30, 13, 25, 15, 14, 5, 5, 4, 4, 5, 5, 4, 6, 5, 4, 4, 3];
+  const peaks = [3, 3, 4, 5, 4, 5, 4, 6, 6, 8, 6, 7, 6, 7, 6, 7, 6, 11, 7, 9, 8, 10, 7, 9, 8, 15, 8, 11, 9, 10, 8, 8, 8, 21, 19, 25, 17, 31, 15, 22, 19, 26, 23, 25, 16, 24, 19, 23, 18, 22, 15, 23, 16, 24, 19, 23, 17, 23, 20, 25, 17, 25, 22, 23, 21, 22, 19, 3, 3, 8, 3, 3, 3, 3, 3];
   function render() {
     const playing = !song.paused && !song.ended;
-    const duration = song.duration || 16.058;
+    const duration = song.duration || 15.8;
     const time = song.ended ? 0 : song.currentTime;
     button.querySelector('span').textContent = playing ? 'Pause' : time ? 'Resume' : 'Play sample';
     button.querySelector('path').setAttribute('d', playing ? pauseIcon : playIcon);
