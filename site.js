@@ -17,7 +17,7 @@ const examples = [
   {
     topic: 'Plots in motion',
     title: 'Plots in motion',
-    story: 'Explore a surface, a knot and an animated curve.',
+    story: 'Explore a surface, a knot and an animated curve',
     prompt: 'Choose a Galileo plot',
     cases: [
       ['Sombrero', plotCodes[0]],
@@ -28,71 +28,71 @@ const examples = [
   {
     topic: 'Spacetime',
     title: 'Is a black hole’s horizon a singularity?',
-    story: 'The Schwarzschild metric looks singular at the horizon. Test it with the Kretschmann scalar, a coordinate-independent measure of curvature.',
+    story: 'The Schwarzschild metric looks singular at the horizon. Test it with the Kretschmann scalar, a coordinate-independent measure of curvature',
     prompt: 'Compare the curvature at the horizon with other spacetime calculations',
     cases: [
       ['Black hole', 'kretschmann(metric.schwarzschild)', '12*r_s^2/r^6',
-       'The curvature grows without bound as r approaches zero. Choose At horizon to see what happens at the Schwarzschild radius r_s.'],
+       'The curvature grows without bound as r approaches zero. Choose At horizon to see what happens at the Schwarzschild radius r_s'],
       ['At horizon', 'subs(kretschmann(metric.schwarzschild), r, r_s)', '12/r_s^4',
-       'At the horizon, r equals r_s. The result is finite. The apparent singularity there comes from the choice of coordinates.'],
+       'At the horizon, r equals r_s. The result is finite. The apparent singularity there comes from the choice of coordinates'],
       ['Flat space', 'kretschmann(metric.minkowski)', '0',
-       'For comparison, the same calculation gives zero everywhere in flat Minkowski spacetime.']
+       'For comparison, the same calculation gives zero everywhere in flat Minkowski spacetime']
     ]
   },
   {
     topic: 'Unknown functions',
     title: 'How fast is the area changing?',
-    story: 'A square has side length a(t). Galileo can apply the chain rule to its area even before you’ve defined the function a(t).',
+    story: 'A square has side length a(t). Galileo can apply the chain rule to its area even before you’ve defined the function a(t)',
     prompt: 'Choose a power of the changing side length',
     cases: [
       ['Square', 'deriv(a(t)^2, t)', '2*a(t)*d(a, t)',
-       'The area changes at twice the side length times the rate at which that side grows. Galileo writes that rate as d(a, t).'],
+       'The area changes at twice the side length times the rate at which that side grows. Galileo writes that rate as d(a, t)'],
       ['Cube', 'deriv(a(t)^3, t)', '3*a(t)^2*d(a, t)',
-       'For the volume of a cube, the multiplier is three times the area of one face.'],
+       'For the volume of a cube, the multiplier is three times the area of one face'],
       ['Power n', 'deriv(a(t)^n, t)', 'n*a(t)^(n-1)*d(a, t)',
-       'Even the exponent can stay symbolic. For a constant n, the chain rule covers all these cases in one expression.']
+       'Even the exponent can stay symbolic. For a constant n, the chain rule covers all these cases in one expression']
     ]
   },
   {
     topic: 'Number theory',
     title: 'Is this 21-digit number prime?',
-    story: 'The exponent 67 is prime. Does that make 2⁶⁷ − 1 prime too? Galileo keeps every digit of the number and can split it into its prime factors.',
+    story: 'The exponent 67 is prime. Does that make 2⁶⁷ − 1 prime too? Galileo keeps every digit of the number and can split it into its prime factors',
     prompt: 'Choose a step in the calculation',
     cases: [
       ['Evaluate', '2^67 - 1', '147573952589676412927',
-       'All 21 digits are exact. Choose Factor to see whether this number has any divisors besides one and itself.'],
+       'All 21 digits are exact. Choose Factor to see whether this number has any divisors besides one and itself'],
       ['Factor', 'factor(2^67 - 1)', '[   193707721, 1;\n 761838257287, 1]',
-       'Each row gives a prime and its exponent. Both primes occur once, so the original number is composite.'],
+       'Each row gives a prime and its exponent. Both primes occur once, so the original number is composite'],
       ['Check', '2^67-1 - 193707721*761838257287', '0',
-       'The product of the two factors accounts for every digit of the original number.']
+       'The product of the two factors accounts for every digit of the original number']
     ]
   },
   {
     topic: 'Matrices',
     title: 'What happens to the area?',
-    story: 'The determinant of a matrix tells you how it scales signed area. In Galileo, spaces separate entries and a semicolon starts a new row.',
+    story: 'The determinant of a matrix tells you how it scales signed area. In Galileo, spaces separate entries and a semicolon starts a new row',
     prompt: 'Choose a transformation',
     cases: [
       ['Rotate', 'det([cos(t) -sin(t); sin(t) cos(t)])', '1',
-       'The answer is one for every angle t. A rotation preserves area.'],
+       'The answer is one for every angle t. A rotation preserves area'],
       ['Shear', 'det([1 k; 0 1])', '1',
-       'A square becomes a slanted parallelogram. Its area stays the same, however far you slide the top edge.'],
+       'A square becomes a slanted parallelogram. Its area stays the same, however far you slide the top edge'],
       ['Double', 'det([2 0; 0 2])', '4',
-       'Doubling both dimensions multiplies the area by four.']
+       'Doubling both dimensions multiplies the area by four']
     ]
   },
   {
     topic: 'Limits',
     title: 'What happens near zero?',
-    story: 'Each of these fractions is undefined at zero. Approach zero instead and a different number emerges from each expression. Galileo finds the exact limit.',
+    story: 'Each of these fractions is undefined at zero. Approach zero instead and a different number emerges from each expression. Galileo finds the exact limit',
     prompt: 'Choose the power of x in the denominator',
     cases: [
       ['x', 'limit(sin(x)/x, x, 0)', '1',
-       'Close to zero, sin(x) and x shrink at the same rate when the angle is measured in radians.'],
+       'Close to zero, sin(x) and x shrink at the same rate when the angle is measured in radians'],
       ['x²', 'limit((1-cos(x))/x^2, x, 0)', '1/2',
-       'The first nonzero term of 1 − cos(x) is x²/2. Dividing by x² leaves one half in the limit.'],
+       'The first nonzero term of 1 − cos(x) is x²/2. Dividing by x² leaves one half in the limit'],
       ['x³', 'limit((x-sin(x))/x^3, x, 0)', '1/6',
-       'The linear terms cancel, revealing the next term in the series for x − sin(x).']
+       'The linear terms cancel, revealing the next term in the series for x − sin(x)']
     ]
   }
 ];
@@ -231,7 +231,7 @@ function setupPlayer() {
     error.hidden = true;
     song.play().catch(err => {
       if (err.name === 'AbortError') return;
-      error.textContent = 'Sample unavailable. Please try again.';
+      error.textContent = 'Sample unavailable. Please try again';
       error.hidden = false;
     });
   };
