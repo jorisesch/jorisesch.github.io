@@ -113,7 +113,7 @@ pre{padding:11px 12px;background:var(--paper);border-radius:5px}
 footer{border-top:1px solid var(--rule);gap:16px;padding:7px 0 10px;font-weight:600;flex-wrap:wrap;color:var(--quiet)}
 footer span{color:var(--ink);font-size:16px;letter-spacing:-.03em;margin-right:auto}
 
-/* GRV8 player */
+/* SuperCollider player */
 .instrument{overflow:hidden;min-width:0}
 .monitor{position:relative;aspect-ratio:1440/762;background:#19191b}
 #zoom,#song,#zoom img{position:absolute;inset:0;display:block;width:100%;height:100%}
